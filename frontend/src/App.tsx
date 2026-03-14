@@ -41,7 +41,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Ollama Chat with Token Entropy Analysis</h1>
+        <h1>Ollama Chat with Token Entropy</h1>
         <div className="header-controls">
           <ModelSelector
             models={[currentModel]}

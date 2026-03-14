@@ -11,6 +11,7 @@ export interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  thinking?: string;
   timestamp: number;
   // Token-level logprobs for assistant messages
   logprobs?: TokenLogProb[];
@@ -37,6 +38,7 @@ export interface OllamaStreamChunk {
   message: {
     role: string;
     content: string;
+    thinking?: string;
   };
   done: boolean;
   // Ollama returns logprobs as array directly, but some docs show nested format

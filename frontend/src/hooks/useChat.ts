@@ -69,26 +69,33 @@ export const useChat = () => {
           try {
             const chunk: OllamaStreamChunk = JSON.parse(line);
 
-            // Only create assistant message when we have actual visible content
-            // (skip "thinking" chunks that have empty content)
-            if (chunk.message?.content) {
-              if (!assistantMessageCreated) {
-                const assistantMessage: Message = {
-                  id: assistantMessageId,
-                  role: 'assistant',
-                  content: chunk.message.content,
-                  timestamp: Date.now(),
-                  logprobs: enableLogProbs ? [] : undefined,
-                };
-                setMessages((prev) => [...prev, assistantMessage]);
-                assistantMessageCreated = true;
-                setIsLoading(false); // Hide typing indicator once actual content arrives
-              } else {
-                // Append content to existing message
+            const hasContent = chunk.message?.content;
+            const hasThinking = chunk.message?.thinking;
+
+            // Create assistant message on first chunk (thinking or content)
+            if ((hasContent || hasThinking) && !assistantMessageCreated) {
+              const assistantMessage: Message = {
+                id: assistantMessageId,
+                role: 'assistant',
+                content: hasContent ? chunk.message.content : '',
+                thinking: hasThinking ? chunk.message.thinking : '',
+                timestamp: Date.now(),
+                logprobs: enableLogProbs ? [] : undefined,
+              };
+              setMessages((prev) => [...prev, assistantMessage]);
+              assistantMessageCreated = true;
+              setIsLoading(false);
+            } else if (assistantMessageCreated) {
+              // Append content or thinking to existing message
+              if (hasContent || hasThinking) {
                 setMessages((prev) =>
                   prev.map((msg) =>
                     msg.id === assistantMessageId
-                      ? { ...msg, content: msg.content + chunk.message.content }
+                      ? {
+                          ...msg,
+                          content: hasContent ? msg.content + chunk.message.content : msg.content,
+                          thinking: hasThinking ? (msg.thinking || '') + chunk.message.thinking : msg.thinking,
+                        }
                       : msg
                   )
                 );

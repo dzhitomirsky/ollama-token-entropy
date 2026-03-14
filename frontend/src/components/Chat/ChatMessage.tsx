@@ -9,13 +9,20 @@ interface ChatMessageProps {
 }
 
 export const ChatMessage = ({ message, isEntropyAnalysisOpen, onToggleEntropyAnalysis }: ChatMessageProps) => {
-  const html = marked.parse(message.content);
+  const contentHtml = marked.parse(message.content);
+  const thinkingHtml = message.thinking ? marked.parse(message.thinking) : null;
 
   const hasLogprobs = message.role === 'assistant' && message.logprobs && message.logprobs.length > 0;
 
   return (
     <div className={`message ${message.role}`}>
-      <div className="message-content" dangerouslySetInnerHTML={{ __html: html }} />
+      {thinkingHtml && (
+        <div className="thinking-content">
+          <div className="thinking-label">Thinking</div>
+          <div dangerouslySetInnerHTML={{ __html: thinkingHtml }} />
+        </div>
+      )}
+      <div className="message-content" dangerouslySetInnerHTML={{ __html: contentHtml }} />
       {hasLogprobs && (
         <>
           <div className="message-actions">
