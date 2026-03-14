@@ -27,7 +27,7 @@ function App() {
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const handleSelectMessage = (message: Message) => {
+  const handleShowEntropyAnalysis = (message: Message) => {
     if (message.logprobs && message.logprobs.length > 0) {
       setSelectedMessage(message);
       setSidebarOpen(true);
@@ -57,7 +57,7 @@ function App() {
       <div className="main-content">
         <div className="chat-container">
           {error && <div className="error-message">Error: {error}</div>}
-          <MessageList messages={messages} onSelectMessage={handleSelectMessage} isLoading={isLoading} />
+          <MessageList messages={messages} onShowEntropyAnalysis={handleShowEntropyAnalysis} isLoading={isLoading} />
           <ChatInput onSend={sendMessage} isLoading={isLoading} />
         </div>
 

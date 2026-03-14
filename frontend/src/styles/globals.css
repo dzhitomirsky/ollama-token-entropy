@@ -349,7 +349,8 @@ code {
 }
 
 .sidebar {
-  width: 500px;
+  flex: 1;
+  max-width: 50%;
   background-color: white;
   border-left: 1px solid #e0e0e0;
   overflow-y: auto;
@@ -578,7 +579,7 @@ code {
   border-top: 1px solid #e0e0e0;
 }
 
-.heatmap-toggle {
+.entropy-analysis-toggle {
   padding: 0.4rem 0.8rem;
   background-color: #6c5ce7;
   color: white;
@@ -588,9 +589,10 @@ code {
   font-size: 0.8rem;
   font-weight: 500;
   transition: background-color 0.2s;
+  margin-right: 0.5rem;
 }
 
-.heatmap-toggle:hover {
+.entropy-analysis-toggle:hover {
   background-color: #5b4cdb;
 }
 
@@ -606,6 +608,8 @@ code {
   }
 
   .sidebar {
+    flex: none;
+    max-width: none;
     width: 100%;
     position: absolute;
     top: 0;
