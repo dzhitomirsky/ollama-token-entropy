@@ -61,7 +61,7 @@ function App() {
       <div className="main-content">
         <div className="chat-container">
           {error && <div className="error-message">Error: {error}</div>}
-          <MessageList messages={messages} onSelectMessage={handleSelectMessage} />
+          <MessageList messages={messages} onSelectMessage={handleSelectMessage} isLoading={isLoading} />
           <ChatInput onSend={sendMessage} isLoading={isLoading} />
         </div>
 

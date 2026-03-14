@@ -30,17 +30,9 @@ export const useChat = () => {
 
     setMessages((prev) => [...prev, userMessage]);
 
-    // Create assistant message placeholder
+    // Assistant message ID (will be created when first chunk arrives)
     const assistantMessageId = (Date.now() + 1).toString();
-    const assistantMessage: Message = {
-      id: assistantMessageId,
-      role: 'assistant',
-      content: '',
-      timestamp: Date.now(),
-      logprobs: enableLogProbs ? [] : undefined,
-    };
-
-    setMessages((prev) => [...prev, assistantMessage]);
+    let assistantMessageCreated = false;
 
     try {
       const reader = await sendMessage({
@@ -77,15 +69,30 @@ export const useChat = () => {
           try {
             const chunk: OllamaStreamChunk = JSON.parse(line);
 
-            // Append content
+            // Only create assistant message when we have actual visible content
+            // (skip "thinking" chunks that have empty content)
             if (chunk.message?.content) {
-              setMessages((prev) =>
-                prev.map((msg) =>
-                  msg.id === assistantMessageId
-                    ? { ...msg, content: msg.content + chunk.message.content }
-                    : msg
-                )
-              );
+              if (!assistantMessageCreated) {
+                const assistantMessage: Message = {
+                  id: assistantMessageId,
+                  role: 'assistant',
+                  content: chunk.message.content,
+                  timestamp: Date.now(),
+                  logprobs: enableLogProbs ? [] : undefined,
+                };
+                setMessages((prev) => [...prev, assistantMessage]);
+                assistantMessageCreated = true;
+                setIsLoading(false); // Hide typing indicator once actual content arrives
+              } else {
+                // Append content to existing message
+                setMessages((prev) =>
+                  prev.map((msg) =>
+                    msg.id === assistantMessageId
+                      ? { ...msg, content: msg.content + chunk.message.content }
+                      : msg
+                  )
+                );
+              }
             }
 
             // Collect logprobs
@@ -104,7 +111,6 @@ export const useChat = () => {
                   )
                 );
               }
-              setIsLoading(false);
             }
           } catch (parseError) {
             console.error('Error parsing chunk:', parseError, line);
@@ -114,6 +120,7 @@ export const useChat = () => {
     } catch (err) {
       console.error('Error sending message:', err);
       setError(err instanceof Error ? err.message : 'An error occurred');
+    } finally {
       setIsLoading(false);
     }
   };
