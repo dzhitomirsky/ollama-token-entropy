@@ -5,11 +5,12 @@ import { TypingIndicator } from './TypingIndicator';
 
 interface MessageListProps {
   messages: Message[];
-  onShowEntropyAnalysis?: (message: Message) => void;
+  selectedMessageId?: string;
+  onToggleEntropyAnalysis?: (message: Message) => void;
   isLoading?: boolean;
 }
 
-export const MessageList = ({ messages, onShowEntropyAnalysis, isLoading }: MessageListProps) => {
+export const MessageList = ({ messages, selectedMessageId, onToggleEntropyAnalysis, isLoading }: MessageListProps) => {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,7 +23,8 @@ export const MessageList = ({ messages, onShowEntropyAnalysis, isLoading }: Mess
         <ChatMessage
           key={message.id}
           message={message}
-          onShowEntropyAnalysis={onShowEntropyAnalysis ? () => onShowEntropyAnalysis(message) : undefined}
+          isEntropyAnalysisOpen={selectedMessageId === message.id}
+          onToggleEntropyAnalysis={onToggleEntropyAnalysis ? () => onToggleEntropyAnalysis(message) : undefined}
         />
       ))}
       {isLoading && <TypingIndicator />}

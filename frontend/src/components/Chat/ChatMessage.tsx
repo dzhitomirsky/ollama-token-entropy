@@ -4,10 +4,11 @@ import { LogProbsView } from './LogProbsView';
 
 interface ChatMessageProps {
   message: Message;
-  onShowEntropyAnalysis?: () => void;
+  isEntropyAnalysisOpen?: boolean;
+  onToggleEntropyAnalysis?: () => void;
 }
 
-export const ChatMessage = ({ message, onShowEntropyAnalysis }: ChatMessageProps) => {
+export const ChatMessage = ({ message, isEntropyAnalysisOpen, onToggleEntropyAnalysis }: ChatMessageProps) => {
   const html = marked.parse(message.content);
 
   const hasLogprobs = message.role === 'assistant' && message.logprobs && message.logprobs.length > 0;
@@ -20,12 +21,12 @@ export const ChatMessage = ({ message, onShowEntropyAnalysis }: ChatMessageProps
           <div className="message-actions">
             <button
               className="entropy-analysis-toggle"
-              onClick={onShowEntropyAnalysis}
+              onClick={onToggleEntropyAnalysis}
             >
-              Show entropy analysis
+              {isEntropyAnalysisOpen ? 'Hide' : 'Show'} entropy analysis
             </button>
           </div>
-          <LogProbsView logprobs={message.logprobs!} showTopLogProbs={true} />
+          <LogProbsView logprobs={message.logprobs!} />
         </>
       )}
     </div>

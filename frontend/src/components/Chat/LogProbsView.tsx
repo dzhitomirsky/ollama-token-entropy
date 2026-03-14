@@ -3,10 +3,9 @@ import type { TokenLogProb } from '../../types/chat';
 
 interface LogProbsViewProps {
   logprobs: TokenLogProb[] | undefined;
-  showTopLogProbs: boolean;
 }
 
-export const LogProbsView = ({ logprobs, showTopLogProbs }: LogProbsViewProps) => {
+export const LogProbsView = ({ logprobs }: LogProbsViewProps) => {
   const [expanded, setExpanded] = useState(false);
 
   if (!logprobs || logprobs.length === 0) {
@@ -41,29 +40,6 @@ export const LogProbsView = ({ logprobs, showTopLogProbs }: LogProbsViewProps) =
               </span>
             ))}
           </div>
-
-          {showTopLogProbs && (
-            <div className="top-logprobs-list">
-              <h4>Token Details:</h4>
-              {logprobs.slice(0, 20).map((token, idx) => (
-                <div key={idx} className="token-detail">
-                  <strong>{token.token}</strong>
-                  <span> - Prob: {(Math.exp(token.logprob) * 100).toFixed(2)}%</span>
-                  {token.top_logprobs && token.top_logprobs.length > 0 && (
-                    <div className="alternatives">
-                      Alternatives:{' '}
-                      {token.top_logprobs.slice(0, 3).map((alt, i) => (
-                        <span key={i} className="alternative">
-                          {alt.token} ({(Math.exp(alt.logprob) * 100).toFixed(1)}%)
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              {logprobs.length > 20 && <p>...and {logprobs.length - 20} more tokens</p>}
-            </div>
-          )}
         </div>
       )}
     </div>

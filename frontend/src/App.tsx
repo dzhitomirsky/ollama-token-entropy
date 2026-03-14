@@ -25,12 +25,16 @@ function App() {
   } = useChat();
 
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const handleShowEntropyAnalysis = (message: Message) => {
+  const handleToggleEntropyAnalysis = (message: Message) => {
     if (message.logprobs && message.logprobs.length > 0) {
-      setSelectedMessage(message);
-      setSidebarOpen(true);
+      if (selectedMessage?.id === message.id) {
+        // Toggle off if same message
+        setSelectedMessage(null);
+      } else {
+        // Select new message
+        setSelectedMessage(message);
+      }
     }
   };
 
@@ -57,15 +61,19 @@ function App() {
       <div className="main-content">
         <div className="chat-container">
           {error && <div className="error-message">Error: {error}</div>}
-          <MessageList messages={messages} onShowEntropyAnalysis={handleShowEntropyAnalysis} isLoading={isLoading} />
+          <MessageList
+            messages={messages}
+            selectedMessageId={selectedMessage?.id}
+            onToggleEntropyAnalysis={handleToggleEntropyAnalysis}
+            isLoading={isLoading}
+          />
           <ChatInput onSend={sendMessage} isLoading={isLoading} />
         </div>
 
-        {sidebarOpen && selectedMessage && selectedMessage.logprobs && (
+        {selectedMessage && selectedMessage.logprobs && (
           <div className="sidebar">
             <div className="sidebar-header">
               <h2>Token Analysis</h2>
-              <button onClick={() => setSidebarOpen(false)}>Close</button>
             </div>
             <div className="sidebar-content">
               <TokenEntropyChart logprobs={selectedMessage.logprobs} />
