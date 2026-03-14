@@ -18,8 +18,6 @@ function App() {
     setCurrentModel,
     options,
     updateOptions,
-    enableLogProbs,
-    setEnableLogProbs,
     topLogProbsCount,
     setTopLogProbsCount,
     sendMessage,
@@ -50,8 +48,6 @@ function App() {
           <ParameterControls
             options={options}
             onChange={updateOptions}
-            enableLogProbs={enableLogProbs}
-            onEnableLogProbsChange={setEnableLogProbs}
             topLogProbsCount={topLogProbsCount}
             onTopLogProbsCountChange={setTopLogProbsCount}
           />

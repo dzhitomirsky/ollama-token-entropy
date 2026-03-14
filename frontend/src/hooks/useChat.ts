@@ -11,7 +11,7 @@ export const useChat = () => {
     temperature: 0.7,
     top_p: 0.9,
   });
-  const [enableLogProbs, setEnableLogProbs] = useState(false);
+  const [enableLogProbs] = useState(true);
   const [topLogProbsCount, setTopLogProbsCount] = useState(5);
 
   const sendChatMessage = async (content: string) => {
@@ -95,9 +95,14 @@ export const useChat = () => {
               }
             }
 
-            // Collect logprobs
-            if (enableLogProbs && chunk.logprobs?.content) {
-              collectedLogProbs.push(...chunk.logprobs.content);
+            // Collect logprobs - handle both array format and nested format
+            if (enableLogProbs && chunk.logprobs) {
+              const logprobsArray = Array.isArray(chunk.logprobs)
+                ? chunk.logprobs
+                : chunk.logprobs.content;
+              if (logprobsArray) {
+                collectedLogProbs.push(...logprobsArray);
+              }
             }
 
             // Handle completion
@@ -137,8 +142,6 @@ export const useChat = () => {
     setCurrentModel,
     options,
     updateOptions,
-    enableLogProbs,
-    setEnableLogProbs,
     topLogProbsCount,
     setTopLogProbsCount,
     sendMessage: sendChatMessage,

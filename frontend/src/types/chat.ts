@@ -39,7 +39,6 @@ export interface OllamaStreamChunk {
     content: string;
   };
   done: boolean;
-  logprobs?: {
-    content: TokenLogProb[];
-  };
+  // Ollama returns logprobs as array directly, but some docs show nested format
+  logprobs?: TokenLogProb[] | { content: TokenLogProb[] };
 }

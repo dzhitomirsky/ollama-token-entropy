@@ -10,6 +10,8 @@ interface ChatMessageProps {
 export const ChatMessage = ({ message, onSelectMessage }: ChatMessageProps) => {
   const html = marked.parse(message.content);
 
+  const hasLogprobs = message.role === 'assistant' && message.logprobs && message.logprobs.length > 0;
+
   return (
     <div
       className={`message ${message.role}`}
@@ -17,8 +19,8 @@ export const ChatMessage = ({ message, onSelectMessage }: ChatMessageProps) => {
       style={{ cursor: onSelectMessage ? 'pointer' : 'default' }}
     >
       <div className="message-content" dangerouslySetInnerHTML={{ __html: html }} />
-      {message.role === 'assistant' && message.logprobs && message.logprobs.length > 0 && (
-        <LogProbsView logprobs={message.logprobs} showTopLogProbs={true} />
+      {hasLogprobs && (
+        <LogProbsView logprobs={message.logprobs!} showTopLogProbs={true} />
       )}
     </div>
   );

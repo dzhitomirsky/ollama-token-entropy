@@ -3,8 +3,6 @@ import type { ChatOptions } from '../../types/chat';
 interface ParameterControlsProps {
   options: ChatOptions;
   onChange: (options: ChatOptions) => void;
-  enableLogProbs: boolean;
-  onEnableLogProbsChange: (enabled: boolean) => void;
   topLogProbsCount: number;
   onTopLogProbsCountChange: (count: number) => void;
 }
@@ -12,8 +10,6 @@ interface ParameterControlsProps {
 export const ParameterControls = ({
   options,
   onChange,
-  enableLogProbs,
-  onEnableLogProbsChange,
   topLogProbsCount,
   onTopLogProbsCountChange,
 }: ParameterControlsProps) => {
@@ -50,32 +46,18 @@ export const ParameterControls = ({
       </div>
 
       <div className="control-group">
-        <label htmlFor="enable-logprobs">
-          <input
-            id="enable-logprobs"
-            type="checkbox"
-            checked={enableLogProbs}
-            onChange={(e) => onEnableLogProbsChange(e.target.checked)}
-          />
-          Collect LogProbs
+        <label htmlFor="top-logprobs-count">
+          Top LogProbs: {topLogProbsCount}
         </label>
+        <input
+          id="top-logprobs-count"
+          type="number"
+          min="1"
+          max="10"
+          value={topLogProbsCount}
+          onChange={(e) => onTopLogProbsCountChange(parseInt(e.target.value))}
+        />
       </div>
-
-      {enableLogProbs && (
-        <div className="control-group">
-          <label htmlFor="top-logprobs-count">
-            Top LogProbs Count: {topLogProbsCount}
-          </label>
-          <input
-            id="top-logprobs-count"
-            type="number"
-            min="1"
-            max="10"
-            value={topLogProbsCount}
-            onChange={(e) => onTopLogProbsCountChange(parseInt(e.target.value))}
-          />
-        </div>
-      )}
     </div>
   );
 };
