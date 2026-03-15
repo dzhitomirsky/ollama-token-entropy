@@ -18,6 +18,7 @@ services:
               capabilities: [gpu]
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
+      - OLLAMA_MODEL=qwen3.5:9b
     entrypoint: ["/bin/sh", "/entrypoint.sh"]
     restart: unless-stopped
     networks:
