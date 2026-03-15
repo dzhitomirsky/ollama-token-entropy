@@ -139,42 +139,67 @@ code {
   border-left: 3px solid #999;
 }
 
+.thinking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
 .thinking-label {
   font-weight: 600;
   font-size: 0.75rem;
   text-transform: uppercase;
   color: #777;
-  margin-bottom: 0.5rem;
   letter-spacing: 0.5px;
 }
 
-.thinking-content p {
+.thinking-toggle {
+  padding: 0.2rem 0.5rem;
+  background-color: transparent;
+  color: #666;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: background-color 0.2s;
+}
+
+.thinking-toggle:hover {
+  background-color: #e0e0e0;
+}
+
+.thinking-body {
+  /* Content container when expanded */
+}
+
+.thinking-body p {
   margin: 0.25rem 0;
 }
 
-.thinking-content p:first-of-type {
+.thinking-body p:first-of-type {
   margin-top: 0;
 }
 
-.thinking-content p:last-of-type {
+.thinking-body p:last-of-type {
   margin-bottom: 0;
 }
 
-.thinking-content ul,
-.thinking-content ol {
+.thinking-body ul,
+.thinking-body ol {
   margin: 0.5rem 0;
   padding-left: 1.5rem;
 }
 
-.thinking-content ul {
+.thinking-body ul {
   list-style-type: disc;
 }
 
-.thinking-content ol {
+.thinking-body ol {
   list-style-type: decimal;
 }
 
-.thinking-content li {
+.thinking-body li {
   margin: 0.25rem 0;
 }
 

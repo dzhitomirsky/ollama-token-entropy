@@ -19,7 +19,7 @@ The application consists of 4 services orchestrated by Docker Compose:
 - **entrypoint.sh**: Custom initialization script that:
   1. Starts `ollama serve` in the background
   2. Waits for server initialization (10 seconds)
-  3. Pulls the qwen3.5:9b model if not already cached
+  3. Pulls the model specified by `OLLAMA_MODEL` env var (default: qwen3.5:9b)
   4. Keeps container running via the server process
 
 - **ollama_models/**: Volume directory for persisting Ollama models and configuration
@@ -57,42 +57,21 @@ backend/
 - **Port**: 5173
 - **Purpose**: Interactive chat UI with token entropy visualization
 - **Key Features**:
-  - Real-time streaming chat interface
+  - Real-time streaming chat interface with thinking token support
   - Markdown rendering with code syntax highlighting
   - Model selection and parameter controls (temperature, top_p)
-  - Token-level logprobs collection toggle
-  - Token entropy chart showing model confidence per token
-  - Top alternative tokens display
+  - Token-level logprobs (always enabled) with probability heatmap
+  - Token entropy chart and analysis sidebar
   - Hot reload for rapid development
 
-**Directory Structure**:
-```
-frontend/
-├── src/
-│   ├── main.tsx
-│   ├── App.tsx                  # Main application component
-│   ├── components/
-│   │   ├── Chat/
-│   │   │   ├── ChatContainer.tsx
-│   │   │   ├── MessageList.tsx
-│   │   │   ├── ChatMessage.tsx
-│   │   │   ├── ChatInput.tsx
-│   │   │   ├── ModelSelector.tsx
-│   │   │   └── LogProbsView.tsx
-│   │   ├── Controls/
-│   │   │   └── ParameterControls.tsx
-│   │   └── Visualization/
-│   │       ├── TokenEntropyChart.tsx
-│   │       └── LogProbsTable.tsx
-│   ├── hooks/useChat.ts          # Main chat state management
-│   ├── services/api.ts           # API client
-│   ├── types/chat.ts
-│   └── styles/globals.css
-├── Dockerfile.dev
-├── package.json
-├── vite.config.ts
-└── index.html
-```
+**Key Files**:
+- `src/App.tsx` - Main application component, manages sidebar state
+- `src/hooks/useChat.ts` - Chat state management, streaming logic, logprobs collection
+- `src/components/Chat/ChatMessage.tsx` - Message rendering with thinking tokens display
+- `src/components/Chat/LogProbsView.tsx` - Token probability heatmap visualization
+- `src/components/Visualization/TokenEntropyChart.tsx` - Entropy chart in sidebar
+- `src/components/Visualization/LogProbsTable.tsx` - Detailed logprobs table in sidebar
+- `src/types/chat.ts` - TypeScript interfaces (Message, TokenLogProb, OllamaStreamChunk)
 
 ### 4. Nginx Service
 - **Location**: `nginx/`
@@ -246,7 +225,12 @@ The host system requires:
 
 ## Model Configuration
 
-To use a different model, edit `entrypoint.sh:13` and change the model name in the `ollama pull` command. The model will be downloaded on next container start if not already cached in `./ollama_models`.
+To use a different model, change the `OLLAMA_MODEL` environment variable in `docker-compose.yml`:
+```yaml
+environment:
+  - OLLAMA_MODEL=llama3:8b
+```
+The model will be downloaded on next container start if not already cached in `./ollama_models`.
 
 ## Adding New Features
 
@@ -286,7 +270,7 @@ Changes are automatically picked up by hot reload in development mode.
 - Check file permissions on host
 
 **LogProbs not appearing**
-- Verify logprobs toggle is enabled in UI
+- LogProbs are always enabled by default
 - Check Ollama version supports logprobs (v0.1.26+)
 - Inspect backend logs for Ollama API errors
 - Check browser Network tab for logprobs in response chunks
