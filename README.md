@@ -15,7 +15,7 @@ Built for educational purposes to better understand how LLMs work under the hood
 ## How does it look
 
 ![screenshot1](screenshots/screenshot1.png)
-![screenshot2](screenshots/screenshot1.png)
+![screenshot2](screenshots/screenshot2.png)
 
 ## Requirements
 
